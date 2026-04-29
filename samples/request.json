@@ -1,0 +1,22 @@
+{
+  "job_url": "https://job-boards.greenhouse.io/geotab/jobs/5041684008",
+  "headless": false,
+  "dry_run": true,
+  "timeout_seconds": 90,
+  "applicant": {
+    "first_name": "Amarnath",
+    "last_name": "Prakash",
+    "email": "amarnathprakash2003@gmail.com",
+    "phone": "+971563303035",
+    "location": "Dubai, United Arab Emirates",
+    "linkedin": "https://www.linkedin.com/in/amarnath-prakash-51505b292/",
+    "github": "https://github.com/amarnathprakash2003-png",
+    "resume_path": "samples/Amarnath-resume.pdf",
+    "resume_markdown": "MSc Artificial Intelligence student at Heriot-Watt University Dubai with a B.E. in Computer Science from BITS Pilani Dubai Campus. Experience includes Python, machine learning, deep learning, AI models, system integration, web development, and internship work involving video analytics, YOLO-based detection, access control systems, perimeter intrusion detection systems, PLC cabinet testing, Unity game development and C#.",
+    "extra_answers": {
+      "Why are you interested": "I am interested because this role connects well with my background in AI, automation and software development. I enjoy building practical systems, learning new tools quickly and working on real products where I can take ownership and improve through feedback.",
+      "work authorization": "I am currently based in the UAE and available for internship opportunities.",
+      "sponsorship": "No"
+    }
+  }
+}
