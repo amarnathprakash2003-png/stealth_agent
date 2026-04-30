@@ -5,7 +5,6 @@ Stealth Agent is an assignment for my internship. It is a local Greenhouse appli
 I kept `dry_run` enabled by default so the project can be tested on a real job page without submitting an actual application.
  
 ## Tech stack
-
 - Python
 - FastAPI
 - Playwright
@@ -13,7 +12,6 @@ I kept `dry_run` enabled by default so the project can be tested on a real job p
 - Postman
 
 ## Project structure
-
 ```text
 app/
   main.py - API routes
@@ -28,7 +26,6 @@ samples/
 ```
 
 ## Setup
-
 ```bash
 python -m venv .venv
 .venv\Scripts\activate
@@ -51,7 +48,6 @@ samples/Amarnath-resume.pdf
 ```
 
 ## Run the API
-
 Start the API:
 
 ```bash
@@ -142,7 +138,6 @@ This shows the browser and stops before the final submit click.
 ```
 
 ## Bot/blocker handling
-
 It checks for common blocker text such as:
 ```text
 captcha
@@ -153,7 +148,6 @@ blocked
 ```
 
 ## Logs and screenshots
-
 Each run creates logs and screenshots inside:
 ```text
 logs/
@@ -174,9 +168,7 @@ submit_found
 
 
 ## Design choices
-
 I used FastAPI because it is simple for creating a local API. I used Playwright because it can open a real browser and interact with Greenhouse forms.
-
 The code is split into small files so it is easier to understand and test. The agent fills visible fields, uploads the resume, answers the open-ended question, saves logs and screenshots and stops before submit for safety.
 
 ## Requirement coverage
@@ -192,14 +184,9 @@ The code is split into small files so it is easier to understand and test. The a
 | Stop before submit | `dry_run: true` |
 
 ## GitHub note
-
 Private/local files are ignored:
 ```text
 .env
 .venv/
-logs/
-runs/
 samples/*.pdf
 ```
-
-So the API key, resume PDF, logs and screenshots are not pushed to GitHub.
