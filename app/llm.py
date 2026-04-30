@@ -4,7 +4,6 @@ from openai import OpenAI
 
 load_dotenv()
 
-
 def get_llm_answer(question: str, applicant):
     api_key = os.getenv("OPENAI_API_KEY")
     model = os.getenv("OPENAI_MODEL", "gpt-4o-mini")

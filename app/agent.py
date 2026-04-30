@@ -1,14 +1,11 @@
 import re
 import uuid
 from pathlib import Path
-
 from playwright.async_api import async_playwright, TimeoutError as PlaywrightTimeoutError
-
 from app.errors import AgentError, BotBlockerError
 from app.llm import get_llm_answer
 from app.models import ApplyRequest, ApplyResponse
 from app.run_logger import RunLogger
-
 
 class GreenhouseAgent:
     async def run(self, request: ApplyRequest) -> ApplyResponse:
@@ -105,7 +102,6 @@ class GreenhouseAgent:
 
         if path.suffix.lower() != ".pdf":
             raise AgentError("Resume must be a PDF file")
-
         return path
 
     async def _wait(self, page):
@@ -113,7 +109,6 @@ class GreenhouseAgent:
             await page.wait_for_load_state("networkidle", timeout=10000)
         except PlaywrightTimeoutError:
             pass
-
         await page.wait_for_timeout(1000)
 
     async def _check_blocker(self, page):
@@ -190,7 +185,6 @@ class GreenhouseAgent:
                 logger.write("field_filled", name)
             else:
                 logger.write("field_skipped", name)
-
         return filled
 
     async def _fill_field(self, page, labels, selectors, value: str) -> bool:
@@ -211,7 +205,6 @@ class GreenhouseAgent:
                     return True
             except Exception:
                 pass
-
         return False
 
     async def _safe_fill(self, field, value: str) -> bool:
@@ -236,7 +229,6 @@ class GreenhouseAgent:
             await field.fill(value)
             await field.page.wait_for_timeout(250)
             return True
-
         except Exception:
             return False
 
@@ -293,7 +285,6 @@ class GreenhouseAgent:
 
         if not answered:
             logger.write("question_check", "No open-ended question found")
-
         return answered
 
     async def _field_has_value(self, field) -> bool:
@@ -308,7 +299,6 @@ class GreenhouseAgent:
             }
             """
         )
-
         return bool(value.strip())
 
     async def _fill_answer_field(self, field, answer: str) -> bool:
@@ -328,7 +318,6 @@ class GreenhouseAgent:
             """,
             answer,
         )
-
         return True
 
     async def _get_question_text(self, field) -> str:
@@ -362,7 +351,6 @@ class GreenhouseAgent:
 
         lines = self._clean_lines(raw_text)
         question = self._pick_question_line(lines)
-
         return question
 
     def _clean_lines(self, text: str):
@@ -383,7 +371,6 @@ class GreenhouseAgent:
 
             seen.add(key)
             lines.append(clean_line)
-
         return lines
 
     def _pick_question_line(self, lines):
@@ -442,7 +429,6 @@ class GreenhouseAgent:
 
         if not best_line:
             return ""
-
         return self._clean_question(best_line)
 
     def _clean_question(self, text: str) -> str:
@@ -467,7 +453,6 @@ class GreenhouseAgent:
 
         if question:
             question = question + "."
-
         return question
 
     def _saved_answer(self, question: str, request: ApplyRequest):
@@ -476,7 +461,6 @@ class GreenhouseAgent:
         for key, value in request.applicant.extra_answers.items():
             if key.lower() in question:
                 return value
-
         return None
 
     async def _go_to_submit(self, page, logger: RunLogger) -> bool:

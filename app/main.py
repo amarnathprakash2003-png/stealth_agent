@@ -1,6 +1,5 @@
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException
-
 from app.agent import GreenhouseAgent
 from app.errors import AgentError, BotBlockerError
 from app.models import ApplyRequest, ApplyResponse
@@ -12,11 +11,9 @@ app = FastAPI(
     version="1.0.0",
 )
 
-
 @app.get("/health")
 async def health():
     return {"status": "ok"}
-
 
 @app.post("/apply", response_model=ApplyResponse)
 async def apply_to_job(request: ApplyRequest):
@@ -51,3 +48,4 @@ async def apply_to_job(request: ApplyRequest):
                 "reason": f"Unexpected error: {error}",
             },
         )
+    

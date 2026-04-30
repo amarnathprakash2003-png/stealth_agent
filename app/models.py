@@ -1,7 +1,6 @@
 from typing import Dict, List, Optional
 from pydantic import BaseModel, EmailStr, Field, HttpUrl
 
-
 class ApplicantData(BaseModel):
     first_name: str
     last_name: str
@@ -14,14 +13,12 @@ class ApplicantData(BaseModel):
     resume_markdown: Optional[str] = None
     extra_answers: Dict[str, str] = Field(default_factory=dict)
 
-
 class ApplyRequest(BaseModel):
     job_url: HttpUrl
     applicant: ApplicantData
     headless: bool = True
     dry_run: bool = True
     timeout_seconds: int = 90
-
 
 class ApplyResponse(BaseModel):
     run_id: str

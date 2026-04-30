@@ -2,7 +2,6 @@ import json
 from datetime import datetime
 from pathlib import Path
 
-
 class RunLogger:
     def __init__(self, run_id: str):
         self.run_id = run_id
