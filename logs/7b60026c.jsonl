@@ -1,0 +1,15 @@
+{"time": "2026-04-30T14:11:29.054244", "run_id": "7b60026c", "step": "start", "message": "Application run started"}
+{"time": "2026-04-30T14:11:35.520473", "run_id": "7b60026c", "step": "open_page", "message": "https://job-boards.greenhouse.io/geotab/jobs/5041684008"}
+{"time": "2026-04-30T14:11:42.480042", "run_id": "7b60026c", "step": "open_form", "message": "Clicked Apply"}
+{"time": "2026-04-30T14:11:44.348952", "run_id": "7b60026c", "step": "field_filled", "message": "first_name"}
+{"time": "2026-04-30T14:11:44.974710", "run_id": "7b60026c", "step": "field_filled", "message": "last_name"}
+{"time": "2026-04-30T14:11:45.958681", "run_id": "7b60026c", "step": "field_filled", "message": "email"}
+{"time": "2026-04-30T14:11:46.574913", "run_id": "7b60026c", "step": "field_filled", "message": "phone"}
+{"time": "2026-04-30T14:11:47.532650", "run_id": "7b60026c", "step": "field_filled", "message": "location"}
+{"time": "2026-04-30T14:11:48.539523", "run_id": "7b60026c", "step": "field_filled", "message": "linkedin"}
+{"time": "2026-04-30T14:11:49.543735", "run_id": "7b60026c", "step": "field_filled", "message": "github"}
+{"time": "2026-04-30T14:11:49.864672", "run_id": "7b60026c", "step": "resume_uploaded", "message": "C:\\Users\\lenovo\\Documents\\stealth_agent\\samples\\Amarnath-resume.pdf"}
+{"time": "2026-04-30T14:11:50.902863", "run_id": "7b60026c", "step": "question_fields_found", "message": "2"}
+{"time": "2026-04-30T14:11:59.512617", "run_id": "7b60026c", "step": "llm_success", "message": "Answer prepared for open-ended question"}
+{"time": "2026-04-30T14:12:00.263077", "run_id": "7b60026c", "step": "question_answered", "message": "Please describe your relevant Product Management experience."}
+{"time": "2026-04-30T14:12:01.177637", "run_id": "7b60026c", "step": "submit_found", "message": "Submit application"}
